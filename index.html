@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 Memories - Minecraft World</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: linear-gradient(180deg, #75b9e7, #a5d9f5, #75b9e7);
+    color: #292929;
+    font-family: 'VT323', monospace;
+    font-size: 21px;
+    overflow-x: hidden;
+}
+
+.sky-decoration {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.cloud {
+    position: absolute;
+    width: 100px;
+    height: 30px;
+    background: white;
+    opacity: .75;
+    box-shadow: 20px -15px white, 40px -15px white,
+                60px 0 white, 20px 15px white;
+    animation: cloudMove 35s linear infinite;
+}
+
+.cloud:nth-child(1) { top: 12%; left: -150px; }
+
+.cloud:nth-child(2) {
+    top: 35%;
+    left: -200px;
+    animation-duration: 45s;
+    animation-delay: -15s;
+    transform: scale(.7);
+}
+
+.cloud:nth-child(3) {
+    top: 65%;
+    left: -150px;
+    animation-duration: 55s;
+    animation-delay: -25s;
+    transform: scale(.5);
+}
+
+@keyframes cloudMove {
+    from { translate: 0 0; }
+    to { translate: 120vw 0; }
+}
+
+.minecraft-decoration {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.mc-item {
+    position: absolute;
+    font-size: 38px;
+    image-rendering: pixelated;
+    filter: drop-shadow(4px 5px 2px rgba(0,0,0,.35));
+    animation: mcFloat 5s ease-in-out infinite;
+}
+
+.mc-item:nth-child(1) { top: 18%; left: 2%; }
+.mc-item:nth-child(2) { top: 35%; right: 2%; animation-delay: 1s; }
+.mc-item:nth-child(3) { top: 58%; left: 2%; animation-delay: 2s; }
+.mc-item:nth-child(4) { top: 75%; right: 3%; animation-delay: 1.5s; }
+.mc-item:nth-child(5) { top: 88%; left: 5%; animation-delay: 3s; }
+.mc-item:nth-child(6) { top: 12%; right: 8%; animation-delay: 2.5s; }
+
+@keyframes mcFloat {
+    0%, 100% { transform: translateY(0) rotate(-12deg); }
+    50% { transform: translateY(-22px) rotate(12deg); }
+}
+
+.pixel {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    background: white;
+    opacity: .6;
+    pointer-events: none;
+    z-index: 1;
+    animation: floatPixel 8s linear infinite;
+}
+
+.pixel:nth-of-type(1) { left: 10%; bottom: -20px; }
+.pixel:nth-of-type(2) {
+    left: 40%;
+    bottom: -20px;
+    animation-delay: 2s;
+    background: #7cff54;
+}
+.pixel:nth-of-type(3) {
+    left: 75%;
+    bottom: -20px;
+    animation-delay: 4s;
+}
+.pixel:nth-of-type(4) {
+    left: 90%;
+    bottom: -20px;
+    animation-delay: 6s;
+    background: gold;
+}
+
+@keyframes floatPixel {
+    0% { transform: translateY(0) rotate(0); opacity: 0; }
+    20% { opacity: .7; }
+    100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+.star {
+    position: fixed;
+    color: white;
+    pointer-events: none;
+    z-index: 1;
+    animation: starFloat 7s ease-in-out infinite;
+    text-shadow: 0 0 10px white;
+}
+
+.star:nth-child(1) { left: 15%; top: 25%; }
+.star:nth-child(2) { left: 80%; top: 45%; animation-delay: 2s; }
+.star:nth-child(3) { left: 55%; top: 75%; animation-delay: 4s; }
+
+@keyframes starFloat {
+    0%, 100% { transform: translateY(0) rotate(0); opacity: .3; }
+    50% { transform: translateY(-25px) rotate(180deg); opacity: 1; }
+}
+
+header {
+    text-align: center;
+    padding: 85px 15px;
+    background: linear-gradient(
+        to bottom,
+        #75b9e7 0%,
+        #75b9e7 65%,
+        #59a832 65%,
+        #387c24 100%
+    );
+    border-bottom: 12px solid #654321;
+    color: white;
+    text-shadow: 3px 3px #333;
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: "☀";
+    position: absolute;
+    font-size: 110px;
+    color: #ffe66b;
+    top: -35px;
+    right: 8%;
+    opacity: .7;
+    animation: sunGlow 4s ease-in-out infinite alternate;
+    text-shadow: 0 0 30px gold;
+}
+
+@keyframes sunGlow {
+    from { transform: scale(.8); opacity: .3; }
+    to { transform: scale(1.2); opacity: .8; }
+}
+
+header::after {
+    content: "🟩 🟫 🟩 🟫 🟩 🟫 🟩";
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    width: 100%;
+    font-size: 20px;
+    animation: grassGlow 2s infinite alternate;
+}
+
+@keyframes grassGlow {
+    from { opacity: .5; }
+    to { opacity: 1; }
+}
+
+header small {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 9px;
+    line-height: 2;
+}
+
+header h1 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 27px;
+    margin: 30px 0;
+    line-height: 1.7;
+    animation: titleFloat 3s ease-in-out infinite, titleGlow 2s infinite alternate;
+}
+
+@keyframes titleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes titleGlow {
+    from { text-shadow: 3px 3px #333, 0 0 5px white; }
+    to { text-shadow: 3px 3px #333, 0 0 20px white, 0 0 30px #7cff54; }
+}
+
+header p { font-size: 25px; }
+
+.block-decoration {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: -5px auto 25px;
+    position: relative;
+    z-index: 4;
+}
+
+.block {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    background: linear-gradient(135deg, #777, #444);
+    border: 4px solid #333;
+    box-shadow: inset 4px 4px rgba(255,255,255,.3), 5px 5px #222;
+    animation: blockBounce 3s ease-in-out infinite;
+    transition: .3s;
+}
+
+.block:nth-child(even) { animation-delay: .5s; }
+
+.block:hover {
+    transform: translateY(-10px) rotate(8deg);
+    box-shadow: 0 0 15px #7cff54;
+}
+
+@keyframes blockBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.intro {
+    background: linear-gradient(135deg, #eeeeee, #c9c9c9);
+    border: 6px solid #555;
+    box-shadow: 6px 6px #333, 0 0 20px rgba(255,255,255,.4);
+    max-width: 650px;
+    text-align: center;
+    margin: 45px auto;
+    padding: 30px 20px;
+    position: relative;
+    animation: appear .8s ease;
+}
+
+.intro::before {
+    content: "✦";
+    position: absolute;
+    top: -25px;
+    left: 15px;
+    font-size: 30px;
+    color: #367b28;
+    animation: starFloat 3s infinite;
+}
+
+.intro h2 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 15px;
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+.intro p { line-height: 1.6; font-size: 23px; }
+
+.date {
+    margin-top: 20px;
+    color: #367b28;
+    animation: dateGlow 2s infinite alternate;
+}
+
+@keyframes dateGlow {
+    from { text-shadow: none; }
+    to { text-shadow: 0 0 10px #7cff54; }
+}
+
+.divider {
+    text-align: center;
+    font-size: 25px;
+    margin: 35px;
+    color: #397b27;
+    animation: dividerMove 2s ease-in-out infinite alternate;
+}
+
+@keyframes dividerMove {
+    from { transform: scale(.95); }
+    to { transform: scale(1.05); }
+}
+
+.inventory-title {
+    text-align: center;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 12px;
+    color: white;
+    text-shadow: 3px 3px #333;
+    margin: 35px 10px 15px;
+}
+
+.inventory {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 12px;
+    background: #777;
+    border: 5px solid #333;
+    box-shadow: inset 4px 4px #aaa, 6px 6px #222;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 5px;
+}
+
+.inventory-slot {
+    aspect-ratio: 1;
+    background: #555;
+    border: 4px solid #333;
+    box-shadow: inset 3px 3px #888;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 27px;
+    transition: .25s;
+    cursor: default;
+}
+
+.inventory-slot:hover {
+    transform: translateY(-7px) scale(1.12);
+    background: #888;
+    box-shadow: 0 0 15px #7cff54;
+}
+
+.gallery-title {
+    text-align: center;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 15px;
+    margin: 40px 10px;
+    line-height: 1.8;
+    color: white;
+    text-shadow: 3px 3px #333;
+    animation: titleFloat 3s infinite;
+}
+
+.gallery {
+    max-width: 950px;
+    margin: auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: linear-gradient(#a0a0a0, #777);
+    padding: 12px 12px 20px;
+    border: 6px solid #654321;
+    outline: 3px dashed #72c94d;
+    outline-offset: -10px;
+    box-shadow: 0 0 0 5px #333, 0 0 0 9px #a8793e,
+                6px 8px 0 #222, inset 0 0 0 3px #c6a16b;
+    cursor: pointer;
+    text-align: center;
+    transition: .35s;
+    position: relative;
+    overflow: hidden;
+    animation: cardAppear .7s ease backwards;
+}
+
+.card:nth-child(1) { animation-delay: .1s; }
+.card:nth-child(2) { animation-delay: .2s; }
+.card:nth-child(3) { animation-delay: .3s; }
+.card:nth-child(4) { animation-delay: .4s; }
+.card:nth-child(5) { animation-delay: .5s; }
+.card:nth-child(6) { animation-delay: .6s; }
+
+@keyframes cardAppear {
+    from { opacity: 0; transform: translateY(40px) scale(.8); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.card::before {
+    content: "✦";
+    position: absolute;
+    top: 8px;
+    right: 15px;
+    color: white;
+    font-size: 25px;
+    z-index: 2;
+    opacity: 0;
+    transition: .3s;
+    text-shadow: 0 0 10px gold;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent);
+    transform: skewX(-20deg);
+    transition: .6s;
+    pointer-events: none;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.03);
+    border-color: #d6a84c;
+    box-shadow: 0 0 0 5px #333, 0 0 0 9px #a8793e,
+                0 0 20px 8px #7cff54, 8px 14px 0 #222,
+                inset 0 0 0 3px #ffe08a;
+}
+
+.card:hover::before { opacity: 1; }
+.card:hover::after { left: 130%; }
+.card:active { transform: scale(.95); }
+
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border: 5px solid #333;
+    outline: 3px solid #c6a16b;
+    outline-offset: 2px;
+    transition: .4s;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+    filter: brightness(1.15) saturate(1.2);
+}
+
+.card p {
+    font-size: 23px;
+    margin-top: 15px;
+    color: white;
+    text-shadow: 2px 2px #333;
+}
+
+.card small { color: white; font-size: 17px; }
+
+.album-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: linear-gradient(135deg, #75b9e7, #4599d1);
+    overflow-y: auto;
+    padding: 75px 15px 40px;
+    text-align: center;
+    animation: popupAppear .4s ease;
+}
+
+.album-popup::before {
+    content: "⬛ 🟩 ⬛ 🟩 ⬛ 🟩 ⬛ 🟩";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px 0;
+    background: #654321;
+    color: white;
+    font-size: 18px;
+    z-index: -1;
+}
+
+@keyframes popupAppear {
+    from { opacity: 0; transform: scale(.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.album-popup h2 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 15px;
+    line-height: 2;
+    color: white;
+    text-shadow: 3px 3px #333;
+}
+
+.album-subtitle {
+    font-size: 23px;
+    margin: 15px 0 30px;
+    color: white;
+    text-shadow: 2px 2px #333;
+}
+
+.back-button {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #777;
+    border: 4px solid #333;
+    color: white;
+    padding: 10px 15px;
+    font-family: 'VT323', monospace;
+    font-size: 21px;
+    cursor: pointer;
+    box-shadow: 3px 3px #333;
+    transition: .2s;
+}
+
+.back-button:hover {
+    background: #367b28;
+    transform: translateY(-3px);
+}
+
+.album-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px 15px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.album-photo {
+    background: linear-gradient(135deg, #b5b5b5, #666);
+    padding: 12px 12px 20px;
+    border: 6px solid #654321;
+    outline: 3px dashed #65c743;
+    outline-offset: -10px;
+    box-shadow: 0 0 0 5px #333, 0 0 0 9px #a8793e,
+                5px 8px 0 #222, inset 0 0 0 3px #d6b078;
+    cursor: pointer;
+    transition: .35s;
+    animation: photoAppear .5s ease backwards;
+    position: relative;
+    overflow: hidden;
+}
+
+.album-photo::before {
+    content: "✦";
+    position: absolute;
+    top: 7px;
+    right: 14px;
+    z-index: 3;
+    color: white;
+    text-shadow: 0 0 10px gold;
+    opacity: 0;
+    transition: .3s;
+}
+
+.album-photo:hover {
+    transform: translateY(-8px) scale(1.03) rotate(-1deg);
+    border-color: #e4bb56;
+    box-shadow: 0 0 0 5px #333, 0 0 0 9px #a8793e,
+                0 0 20px 8px #7cff54, 7px 12px 0 #222,
+                inset 0 0 0 3px #ffe08a;
+}
+
+.album-photo:hover::before { opacity: 1; }
+.album-photo:active { transform: scale(.96); }
+
+@keyframes photoAppear {
+    from { opacity: 0; transform: translateY(25px) scale(.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.album-photo img,
+.album-photo video {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border: 5px solid #333;
+    outline: 3px solid #c6a16b;
+    outline-offset: 2px;
+    background: #222;
+    transition: .4s;
+}
+
+.album-photo:hover img,
+.album-photo:hover video {
+    filter: brightness(1.12);
+    transform: scale(1.04);
+}
+
+.album-photo p {
+    color: white;
+    font-size: 21px;
+    margin-top: 13px;
+    text-shadow: 2px 2px #333;
+}
+
+.video-label {
+    display: inline-block;
+    background: #367b28;
+    color: white;
+    padding: 5px 10px;
+    border: 3px solid #254d1d;
+    font-size: 17px;
+    margin-top: 8px;
+    animation: videoBlink 1.5s infinite alternate;
+}
+
+@keyframes videoBlink {
+    from { background: #367b28; }
+    to { background: #55b83d; }
+}
+
+.media-viewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.95);
+    z-index: 300;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+    animation: viewerAppear .3s ease;
+}
+
+@keyframes viewerAppear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+#mediaContent {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    background: repeating-linear-gradient(
+        45deg,
+        #654321 0px,
+        #654321 10px,
+        #387c24 10px,
+        #387c24 20px,
+        #888 20px,
+        #888 30px
+    );
+    border: 6px solid #c49a55;
+    outline: 4px dashed #7cff54;
+    outline-offset: 4px;
+    box-shadow: 0 0 0 7px #333,
+                0 0 25px 10px rgba(124,255,84,.5),
+                inset 0 0 15px #222;
+    animation: frameAppear .5s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes frameAppear {
+    from {
+        opacity: 0;
+        transform: scale(.65) rotate(-4deg);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+        filter: blur(0);
+    }
+}
+
+.media-viewer img,
+.media-viewer video {
+    display: block;
+    max-width: 85vw;
+    max-height: 70vh;
+    object-fit: contain;
+    border: 5px solid #333;
+    outline: 3px solid #e1bd73;
+    outline-offset: -8px;
+    background: black;
+    box-shadow: 0 0 15px #75b9e7;
+}
+
+.media-viewer video { width: 100%; }
+
+.media-viewer p {
+    color: white;
+    font-size: 25px;
+    margin-top: 20px;
+    text-align: center;
+    text-shadow: 2px 2px #367b28;
+}
+
+.close-media {
+    position: absolute;
+    top: 10px;
+    right: 25px;
+    color: white;
+    font-size: 45px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.close-media:hover {
+    color: #7cff54;
+    transform: rotate(90deg) scale(1.2);
+}
+
+.message {
+    background: linear-gradient(#a0a0a0, #777);
+    border: 6px solid #555;
+    box-shadow: 6px 6px #333, 0 0 15px rgba(255,255,255,.4);
+    max-width: 700px;
+    margin: 65px auto;
+    padding: 35px 20px;
+    text-align: center;
+    animation: messageFloat 4s ease-in-out infinite;
+    position: relative;
+}
+
+.message::before,
+.message::after {
+    content: "✦";
+    position: absolute;
+    color: #7cff54;
+    font-size: 25px;
+    animation: starFloat 3s infinite;
+}
+
+.message::before { top: 8px; left: 12px; }
+.message::after { bottom: 8px; right: 12px; }
+
+@keyframes messageFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.message h2 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 20px;
+    color: white;
+    text-shadow: 3px 3px #333;
+}
+
+.message p {
+    font-size: 25px;
+    line-height: 1.6;
+    color: white;
+    text-shadow: 2px 2px #333;
+}
+
+footer {
+    background: #654321;
+    border-top: 12px solid #387c24;
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+    font-size: 20px;
+    line-height: 2;
+    position: relative;
+}
+
+footer::before {
+    content: "🟩 🟫 🟩 🟫 🟩 🟫 🟩";
+    display: block;
+    margin-bottom: 15px;
+}
+
+.music-button {
+    position: fixed;
+    bottom: 20px;
+    right: 15px;
+    z-index: 500;
+    background: #367b28;
+    color: white;
+    border: 4px solid #254d1d;
+    padding: 12px 15px;
+    font-family: 'VT323', monospace;
+    font-size: 20px;
+    box-shadow: 4px 4px #222, 0 0 12px #7cff54;
+    cursor: pointer;
+    transition: .2s;
+    animation: musicPulse 2s infinite;
+}
+
+@keyframes musicPulse {
+    0%, 100% { box-shadow: 4px 4px #222, 0 0 5px #7cff54; }
+    50% { box-shadow: 4px 4px #222, 0 0 20px #7cff54; }
+}
+
+.music-button:hover {
+    background: #55b83d;
+    transform: translateY(-5px);
+}
+
+.music-button:active { transform: scale(.9); }
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:500px) {
+    header h1 { font-size: 20px; }
+
+    .gallery {
+        gap: 15px;
+        padding: 12px;
+    }
+
+    .card img { height: 125px; }
+    .card p { font-size: 19px; }
+
+    .album-gallery { gap: 15px 10px; }
+
+    .album-photo img,
+    .album-photo video { height: 140px; }
+
+    .gallery-title { font-size: 12px; }
+
+    #mediaContent { padding: 7px; }
+
+    .intro { margin: 35px 15px; }
+    .message { margin: 45px 15px; }
+
+    .music-button {
+        bottom: 12px;
+        right: 10px;
+        font-size: 18px;
+    }
+
+    .mc-item { font-size: 24px; }
+
+    .block {
+        width: 42px;
+        height: 42px;
+        font-size: 24px;
+    }
+
+    .inventory {
+        margin: 20px 15px;
+        gap: 3px;
+    }
+
+    .inventory-slot {
+        font-size: 20px;
+        border-width: 3px;
+    }
+}
+
+@media(max-width:350px) {
+    .album-gallery { grid-template-columns: 1fr; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="minecraft-decoration">
+    <div class="mc-item">💎</div>
+    <div class="mc-item">⚔️</div>
+    <div class="mc-item">⛏️</div>
+    <div class="mc-item">🧪</div>
+    <div class="mc-item">🍎</div>
+    <div class="mc-item">🪓</div>
+</div>
+
+<div class="sky-decoration">
+    <div class="cloud"></div>
+    <div class="cloud"></div>
+    <div class="cloud"></div>
+</div>
+
+<div class="pixel"></div>
+<div class="pixel"></div>
+<div class="pixel"></div>
+<div class="pixel"></div>
+
+<div class="star">✦</div>
+<div class="star">✧</div>
+<div class="star">✦</div>
+
+<header>
+    <small>✦ WELCOME TO OUR WORLD ✦</small>
+    <h1>2026 MEMORIES</h1>
+    <p>Our little world of memories...</p>
+</header>
+
+<div class="block-decoration">
+    <div class="block">🟩</div>
+    <div class="block">💎</div>
+    <div class="block">🧱</div>
+    <div class="block">🪵</div>
+    <div class="block">🟫</div>
+</div>
+
+<section class="intro">
+    <h2>Dear Memories,</h2>
+    <p>
+        Pictures capture moments, videos bring them back to life.
+        Every laugh, every smile, every random memory
+        deserves a place in this little world. Someday, we'll look back and wish we could
+        experience these days all over again.
+    </p>
+
+    <div class="date">
+        ✧ A YEAR TO REMEMBER · 2026 ✧
+    </div>
+</section>
+
+<div class="divider">⬛ 🟩 ⬛ 🟩 ⬛</div>
+
+<h2 class="inventory-title">✦ PLAYER INVENTORY ✦</h2>
+
+<div class="inventory">
+    <div class="inventory-slot">⛏️</div>
+    <div class="inventory-slot">💎</div>
+    <div class="inventory-slot">⚔️</div>
+    <div class="inventory-slot">🪓</div>
+    <div class="inventory-slot">🧪</div>
+    <div class="inventory-slot">🍎</div>
+    <div class="inventory-slot">🧱</div>
+    <div class="inventory-slot">🧨</div>
+</div>
+
+<div class="divider">⬛ 🟩 ⬛ 🟩 ⬛</div>
+
+<h2 class="gallery-title">📦 OUR MEMORY CHESTS</h2>
+
+<section class="gallery" id="mainGallery"></section>
+
+<div class="divider">⬛ 🟩 ⬛ 🟩 ⬛</div>
+
+<section class="message">
+    <h2>TO THE DAYS WE'LL MISS...</h2>
+    <p>
+        "We didn't realize we were making memories.
+        We were just having fun."
+    </p>
+    <br>
+    <p>Thank you for being part of this chapter. ♡</p>
+</section>
+
+<footer>
+    <p>MADE WITH LOVE ♡</p>
+    <p>2026 — A YEAR TO REMEMBER</p>
+    <p>Somewhere in time, forever in our hearts.</p>
+    <p>GAME OVER? NEVER. MEMORIES LAST FOREVER.</p>
+</footer>
+
+<audio id="bgMusic" loop preload="auto">
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-button" id="musicButton" onclick="toggleMusic()">
+    ♫ PLAY MUSIC
+</button>
+
+<div class="album-popup" id="albumPopup">
+    <button class="back-button" onclick="closeAlbum()">← BACK</button>
+
+    <h2 id="albumDate"></h2>
+
+    <p class="album-subtitle">
+        A collection of beautiful memories ♡
+    </p>
+
+    <div class="album-gallery" id="albumGallery"></div>
+</div>
+
+<div class="media-viewer" id="mediaViewer">
+    <span class="close-media" onclick="closeMedia()">&times;</span>
+    <div id="mediaContent"></div>
+    <p id="mediaCaption"></p>
+</div>
+
+<script>
+
+/* CREATE ALBUMS */
+
+function createPhotos(prefix, count, captions) {
+    let items = [];
+
+    for (let i = 1; i <= count; i++) {
+        items.push({
+            type: "photo",
+            file: prefix + i + ".jpg",
+            caption: captions + " " + i
+        });
+    }
+
+    return items;
+}
+
+function createVideos(prefix, count) {
+    let items = [];
+
+    for (let i = 1; i <= count; i++) {
+        items.push({
+            type: "video",
+            file: prefix + i + ".mp4",
+            caption: "Video memory " + i + " ♡"
+        });
+    }
+
+    return items;
+}
+
+/* MEMORY DATA */
+
+const memories = {
+
+    feb: {
+        date: "February 2026",
+        cover: "feb1.jpg",
+        items: createPhotos("feb", 8, "February memory")
+    },
+
+    mar: {
+        date: "March 2026",
+        cover: "march1.jpg",
+        items: createPhotos("march", 15, "March memory")
+    },
+
+    apr: {
+        date: "April 2026",
+        cover: "april1.jpg",
+        items: [
+            ...createPhotos("april", 33, "April memory"),
+            ...createVideos("aprilvideo", 3)
+        ]
+    },
+
+    may: {
+        date: "May 2026",
+        cover: "may1.jpg",
+        items: [
+            ...createPhotos("may", 25, "May memory"),
+            ...createVideos("mayvideo", 2)
+        ]
+    },
+
+    jun: {
+        date: "June 2026",
+        cover: "june1.jpg",
+        items: [
+            ...createPhotos("june", 14, "June memory"),
+            ...createVideos("junevideo", 4)
+        ]
+    },
+
+    jul: {
+        date: "July 2026",
+        cover: "july1.jpg",
+        items: createPhotos("july", 18, "July memory")
+    },
+
+    /* NEW: AUGUST */
+
+    aug: {
+        date: "August 2026",
+        cover: "aug1.jpg",
+        items: createPhotos("aug", 10, "August memory")
+    },
+
+    /* NEW: OCTOBER */
+
+    oct: {
+        date: "October 2026",
+        cover: "oct1.jpg",
+        items: [
+            ...createPhotos("oct", 5, "October memory"),
+            ...createVideos("octvideo", 1)
+        ]
+    },
+
+    /* NEW: DECEMBER */
+
+    dec: {
+        date: "December 2026",
+        cover: "dec1.jpg",
+        items: createPhotos("dec", 5, "December memory")
+    }
+
+};
+
+/* CREATE MONTH CARDS */
+
+const mainGallery = document.getElementById("mainGallery");
+
+Object.keys(memories).forEach(key => {
+
+    const album = memories[key];
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+        <img src="${album.cover}" alt="${album.date}">
+        <p>📦 ${album.date}</p>
+        <small>${album.items.length} memories ♡</small>
+    `;
+
+    card.addEventListener("click", () => openAlbum(key));
+
+    mainGallery.appendChild(card);
+
+});
+
+/* BACKGROUND MUSIC */
+
+const music = document.getElementById("bgMusic");
+const musicButton = document.getElementById("musicButton");
+
+music.volume = 1;
+
+function updateMusicButton() {
+    musicButton.textContent = music.paused
+        ? "♫ PLAY MUSIC"
+        : "♫ PAUSE MUSIC";
+}
+
+async function playMusic() {
+    try {
+        await music.play();
+        updateMusicButton();
+
+        document.removeEventListener("click", startMusic);
+        document.removeEventListener("touchstart", startMusic);
+        document.removeEventListener("scroll", startMusic);
+
+    } catch (error) {
+        updateMusicButton();
+        console.log("Waiting for user interaction to play music.");
+    }
+}
+
+function startMusic() {
+    playMusic();
+}
+
+window.addEventListener("load", function() {
+    playMusic();
+});
+
+document.addEventListener("click", startMusic);
+document.addEventListener("touchstart", startMusic);
+document.addEventListener("scroll", startMusic);
+
+async function toggleMusic() {
+    if (music.paused) {
+        await playMusic();
+    } else {
+        music.pause();
+    }
+
+    updateMusicButton();
+}
+
+music.addEventListener("play", updateMusicButton);
+music.addEventListener("pause", updateMusicButton);
+
+/* OPEN ALBUM */
+
+function openAlbum(date) {
+
+    const album = memories[date];
+
+    document.getElementById("albumDate").innerText =
+        "📦 " + album.date;
+
+    const gallery = document.getElementById("albumGallery");
+    gallery.innerHTML = "";
+
+    album.items.forEach((item, index) => {
+
+        const card = document.createElement("div");
+        card.className = "album-photo";
+        card.style.animationDelay = (index * 0.025) + "s";
+
+        let media;
+
+        if (item.type === "video") {
+
+            media = document.createElement("video");
+            media.src = item.file;
+            media.preload = "metadata";
+            media.muted = true;
+            media.playsInline = true;
+
+        } else {
+
+            media = document.createElement("img");
+            media.src = item.file;
+            media.alt = item.caption;
+
+        }
+
+        const caption = document.createElement("p");
+        caption.innerText = item.caption;
+
+        card.appendChild(media);
+
+        if (item.type === "video") {
+
+            const label = document.createElement("span");
+            label.className = "video-label";
+            label.innerText = "▶ VIDEO";
+
+            card.appendChild(label);
+
+        }
+
+        card.appendChild(caption);
+
+        card.addEventListener("click", () => openMedia(item));
+
+        gallery.appendChild(card);
+
+    });
+
+    document.getElementById("albumPopup").style.display = "block";
+}
+
+/* CLOSE ALBUM */
+
+function closeAlbum() {
+    closeMedia();
+    document.getElementById("albumPopup").style.display = "none";
+}
+
+/* OPEN PHOTO OR VIDEO */
+
+function openMedia(item) {
+
+    const viewer = document.getElementById("mediaViewer");
+    const content = document.getElementById("mediaContent");
+
+    content.innerHTML = "";
+
+    if (item.type === "video") {
+
+        const video = document.createElement("video");
+
+        video.src = item.file;
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+
+        content.appendChild(video);
+
+    } else {
+
+        const img = document.createElement("img");
+
+        img.src = item.file;
+        img.alt = item.caption;
+
+        content.appendChild(img);
+
+    }
+
+    document.getElementById("mediaCaption").innerText =
+        item.caption;
+
+    viewer.style.display = "flex";
+}
+
+/* CLOSE VIEWER */
+
+function closeMedia() {
+
+    const viewer = document.getElementById("mediaViewer");
+    const content = document.getElementById("mediaContent");
+
+    content.querySelectorAll("video").forEach(video => {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+    });
+
+    content.innerHTML = "";
+    viewer.style.display = "none";
+}
+
+document.getElementById("mediaViewer").addEventListener("click", function(e) {
+    if (e.target === this) {
+        closeMedia();
+    }
+});
+
+/* ESCAPE KEY */
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+        closeMedia();
+    }
+});
+
+/* BACK BUTTON */
+
+document.querySelector(".back-button").addEventListener("click", function() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+</script>
+
+</body>
+</html>
